@@ -1,0 +1,2905 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pioneers Moot Court Hub - Excellence in Legal Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .hero-bg {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.7),
+            rgba(0, 0, 0, 0.7)
+          ),
+          url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+      }
+
+      .hero-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .shimmer {
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.2) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .nav-transparent {
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+      }
+
+      .nav-solid {
+        background-color: white;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      }
+
+      .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: white;
+        min-width: 200px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        border-radius: 0.5rem;
+        overflow: hidden;
+      }
+
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+
+      .team-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 1.5rem;
+        border-top: 6px solid #0284c7;
+        border-bottom: 6px solid #0284c7;
+        overflow: hidden;
+      }
+
+      .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .team-img {
+        transition: transform 0.3s ease;
+      }
+
+      .team-card:hover .team-img {
+        transform: scale(1.05);
+      }
+
+      .news-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 1rem;
+        overflow: hidden;
+      }
+
+      .news-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .news-img {
+        transition: transform 0.3s ease;
+      }
+
+      .news-card:hover .news-img {
+        transform: scale(1.05);
+      }
+
+      .gallery-item {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden;
+        
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .gallery-img {
+        transition: transform 0.3s ease;
+      }
+
+      .gallery-item:hover .gallery-img {
+        transform: scale(1.1);
+      }
+
+      .interest-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 1rem;
+        overflow: hidden;
+        height: 100%;
+      }
+
+      .interest-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .mission-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 1.5rem;
+        border-top: 6px solid #0284c7;
+        border-bottom: 6px solid #0284c7;
+        overflow: hidden;
+      }
+
+      .mission-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+          0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      /* Carousel styles */
+      .carousel-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 1rem;
+      }
+
+      .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .carousel-slide {
+        min-width: 100%;
+        position: relative;
+      }
+
+      .carousel-slide img,
+      .carousel-slide video {
+        width: 100%;
+        height: 500px;
+        object-fit: cover;
+      }
+
+      .carousel-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+        padding: 2rem;
+        color: white;
+      }
+
+      .carousel-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .carousel-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      .carousel-indicator.active {
+        background: #0284c7;
+      }
+
+      .carousel-controls {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        padding: 0 1rem;
+        pointer-events: none;
+      }
+
+      .carousel-control {
+        background: rgba(255, 255, 255, 0.9);
+        color: #0284c7;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        pointer-events: all;
+      }
+
+      .carousel-control:hover {
+        background: #0284c7;
+        color: white;
+        transform: scale(1.1);
+      }
+
+      .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .play-button {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        color: #0284c7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .play-button:hover {
+        background: #0284c7;
+        color: white;
+        transform: scale(1.1);
+      }
+
+      /* Scroll animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .slide-in-left {
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .slide-in-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .slide-in-right {
+        opacity: 0;
+        transform: translateX(50px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .slide-in-right.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .scale-in {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      }
+
+      .scale-in.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Form Input Focus Style */
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #0284c7;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+      }
+
+      /* Registration Form Section Divider */
+      .member-section {
+        border-left: 4px solid #0284c7;
+        padding-left: 1rem;
+        margin-bottom: 2rem;
+      }
+    </style>
+  </head>
+  <body class="font-sans">
+    <!-- Top Information Bar -->
+    <div class="bg-sky-600 text-white py-2">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center text-sm">
+          <div class="hidden md:flex items-center space-x-6">
+            <div class="flex items-center">
+              <i class="fas fa-map-marker-alt mr-2"></i>
+              <span>Gangilonga, Iringa, Tanzania</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-envelope mr-2"></i>
+              <span>pioneersmootcourthub@gmail.com</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-phone mr-2"></i>
+              <span>+255755697954</span>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <a href="#" class="hover:text-sky-200 transition">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="hover:text-sky-200 transition">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="hover:text-sky-200 transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="hover:text-sky-200 transition">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Navigation Bar -->
+    <header
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 nav-transparent"
+      style="top: 32px"
+    >
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+          <!-- Logo and Brand -->
+          <div class="flex items-center">
+            <div class="bg-sky-600 text-white rounded-full p-3 mr-3 shadow-lg">
+              <i class="fas fa-balance-scale text-xl"></i>
+            </div>
+            <div>
+              <h1
+                class="text-xl md:text-2xl font-bold text-gray-800 whitespace-nowrap"
+              >
+                Pioneers Moot Court
+              </h1>
+              <p class="text-xs text-gray-600">Learn and Practise</p>
+            </div>
+          </div>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden lg:flex items-center space-x-1">
+            <a
+              href="#home"
+              class="px-4 py-2 text-gray-700 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition duration-300 font-medium whitespace-nowrap"
+              >Home</a
+            >
+
+            <!-- Areas Dropdown -->
+            <div class="dropdown relative">
+              <button
+                class="px-4 py-2 text-gray-700 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition duration-300 font-medium flex items-center whitespace-nowrap"
+              >
+                Areas of Practice
+                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+              </button>
+              <div class="dropdown-content mt-2">
+                <a
+                  href="#areas"
+                  class="block px-4 py-3 text-gray-700 hover:bg-sky-50 hover:text-sky-600 transition"
+                >
+                  <div class="flex items-center">
+                    <i class="fas fa-gavel text-sky-600 mr-3"></i>
+                    <div>
+                      <div class="font-medium">Moot Court Competitions</div>
+                      <div class="text-xs text-gray-500">
+                        Trial and appellate advocacy
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a
+                  href="#areas"
+                  class="block px-4 py-3 text-gray-700 hover:bg-sky-50 hover:text-sky-600 transition"
+                >
+                  <div class="flex items-center">
+                    <i class="fas fa-book text-sky-600 mr-3"></i>
+                    <div>
+                      <div class="font-medium">Legal Research & Writing</div>
+                      <div class="text-xs text-gray-500">
+                        Memorial drafting & analysis
+                      </div>
+                    </div>
+                  </div>
+                </a>
+                <a
+                  href="#areas"
+                  class="block px-4 py-3 text-gray-700 hover:bg-sky-50 hover:text-sky-600 transition"
+                >
+                  <div class="flex items-center">
+                    <i class="fas fa-comments text-sky-600 mr-3"></i>
+                    <div>
+                      <div class="font-medium">Advocacy & Oral Submissions</div>
+                      <div class="text-xs text-gray-500">
+                        Arguments and rebuttals
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <a
+              href="#about"
+              class="px-4 py-2 text-gray-700 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition duration-300 font-medium whitespace-nowrap"
+              >About Us</a
+            >
+            <a
+              href="#team"
+              class="px-4 py-2 text-gray-700 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition duration-300 font-medium whitespace-nowrap"
+              >Our Team</a
+            >
+            <a
+              href="#gallery"
+              class="px-4 py-2 text-gray-700 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition duration-300 font-medium whitespace-nowrap"
+              >Gallery</a
+            >
+           
+            <a
+              href="#registration"
+              class="px-4 py-2 text-gray-700 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition duration-300 font-medium whitespace-nowrap"
+              >Registration</a
+            >
+            <a
+              href="#news"
+              class="px-4 py-2 text-gray-700 hover:text-sky-600 hover:bg-sky-50 rounded-lg transition duration-300 font-medium whitespace-nowrap"
+              >News & Events</a
+            >
+           
+          </nav>
+
+          <!-- CTA Button and Mobile Menu Toggle -->
+          <div class="flex items-center space-x-4">
+            <button
+              class="hidden md:block bg-sky-600 hover:bg-sky-700 text-white font-bold py-2 px-6 rounded-full transition duration-300 transform hover:scale-105 shadow-lg whitespace-nowrap"
+            >
+              Join Now
+            </button>
+            <button
+              id="mobile-menu-toggle"
+              class="lg:hidden text-gray-700 hover:text-sky-600 transition"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Enhanced Hero Section -->
+    <section
+      id="home"
+      class="hero-bg min-h-screen pb-5 flex items-center justify-center text-white relative overflow-hidden"
+      style="padding-top: 140px"
+    >
+      <!-- Animated background elements -->
+      <div class="absolute inset-0 overflow-hidden">
+        <div
+          class="absolute top-20 left-10 w-64 h-64 bg-sky-600 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation"
+        ></div>
+        <div
+          class="absolute bottom-20 right-10 w-64 h-64 bg-sky-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation"
+          style="animation-delay: 1s"
+        ></div>
+        <div
+          class="absolute top-1/2 left-1/3 w-64 h-64 bg-sky-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 float-animation"
+          style="animation-delay: 2s"
+        ></div>
+      </div>
+
+      <div class="container mx-auto px-4 z-10 relative">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <!-- Left side content -->
+          <div class="text-center md:text-left fade-in">
+            <div class="inline-block mb-4">
+              <span
+                class="bg-sky-600 text-white px-4 py-2 rounded-full text-sm font-semibold"
+              ><i class="fas fa-balance-scale text-xl"></i>
+                Excellence in Legal Education
+              </span>
+            </div>
+            <h2 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+              <span class="text-sky-400">Pioneers</span> Moot Court Hub
+            </h2>
+            <p class="text-xl mb-8 text-gray-200">
+              Nurturing highly skilled, ethical, and confident future legal
+              professionals through rigorous moot court training and advocacy
+              practice.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start mb-8"
+            >
+              <a
+                href="#registration"
+                class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg text-center"
+              >
+                <i class="fas fa-user-plus mr-2"></i> Join Now
+              </a>
+              <button
+                class="bg-transparent border-2 border-white hover:bg-white hover:text-gray-800 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105"
+              >
+                <i class="fas fa-play-circle mr-2"></i> Learn More
+              </button>
+            </div>
+            <div
+              class="flex items-center justify-center md:justify-start space-x-8"
+            >
+              <div>
+                <div class="text-3xl font-bold">50+</div>
+                <div class="text-sm text-gray-300">Trained Advocates</div>
+              </div>
+              <div>
+                <div class="text-3xl font-bold">2+</div>
+                <div class="text-sm text-gray-300">Years Experience</div>
+              </div>
+              <div>
+                <div class="text-3xl font-bold">8+</div>
+                <div class="text-sm text-gray-300">Competitions Won</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side content -->
+          <div class="hidden md:block fade-in">
+            <div class="hero-card rounded-2xl p-8 shadow-2xl">
+              <h3 class="text-2xl font-bold mb-6">Apply for Membership</h3>
+              <form class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium mb-2"
+                    >Full Name</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 backdrop-blur border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                    placeholder="Your full name"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2"
+                    >Email Address</label
+                  >
+                  <input
+                    type="email"
+                    class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 backdrop-blur border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                    placeholder="Your email address"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-2"
+                    >Area of Interest</label
+                  >
+                  <select
+                    class="w-full px-4 py-3 rounded-lg bg-white bg-opacity-20 backdrop-blur border border-white border-opacity-30 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                  >
+                    <option value="" class="text-gray-800">
+                      Select your interest
+                    </option>
+                    <option value="moot" class="text-gray-800">
+                      Moot Court Competitions
+                    </option>
+                    <option value="research" class="text-gray-800">
+                      Legal Research & Writing
+                    </option>
+                    <option value="advocacy" class="text-gray-800">
+                      Advocacy & Oral Submissions
+                    </option>
+                  </select>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 shimmer"
+                >
+                  Submit Application
+                </button>
+              </form>
+              <div class="mt-6 flex items-center justify-center">
+                <i class="fas fa-shield-alt text-sky-400 mr-2"></i>
+                <span class="text-sm">Your information is secure</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom features -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16">
+          <div class="hero-card rounded-lg p-4 text-center fade-in">
+            <i class="fas fa-graduation-cap text-3xl text-sky-400 mb-2"></i>
+            <h4 class="font-semibold">Expert Training</h4>
+            <p class="text-sm text-gray-300">Professional legal education</p>
+          </div>
+          <div class="hero-card rounded-lg p-4 text-center fade-in">
+            <i class="fas fa-gavel text-3xl text-sky-400 mb-2"></i>
+            <h4 class="font-semibold">Moot Courts</h4>
+            <p class="text-sm text-gray-300">Practical advocacy skills</p>
+          </div>
+          <div class="hero-card rounded-lg p-4 text-center fade-in">
+            <i class="fas fa-trophy text-3xl text-sky-400 mb-2"></i>
+            <h4 class="font-semibold">Competitions</h4>
+            <p class="text-sm text-gray-300">National & International</p>
+          </div>
+          <div class="hero-card rounded-lg p-4 text-center fade-in">
+            <i class="fas fa-users text-3xl text-sky-400 mb-2"></i>
+            <h4 class="font-semibold">Mentorship</h4>
+            <p class="text-sm text-gray-300">Guidance from experts</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce"
+      >
+        <i class="fas fa-chevron-down text-2xl"></i>
+      </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section id="about" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+              Our Mission & Vision
+            </h2>
+            <div class="w-24 h-1 bg-sky-600 mx-auto"></div>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="mission-card bg-white shadow-lg p-8 slide-in-left">
+              <div class="flex items-center mb-4">
+                <div class="bg-sky-600 text-white rounded-full p-3 mr-4">
+                  <i class="fas fa-bullseye text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Our Mission</h3>
+              </div>
+              <p class="text-gray-600">
+                To nurture highly skilled, ethical, and confident future legal
+                professionals through rigorous moot court training & legal
+                research.
+              </p>
+            </div>
+            <div class="mission-card bg-white shadow-lg p-8 slide-in-right">
+              <div class="flex items-center mb-4">
+                <div class="bg-sky-600 text-white rounded-full p-3 mr-4">
+                  <i class="fas fa-eye text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">Our Vision</h3>
+              </div>
+              <p class="text-gray-600">
+                To become a leading and internationally recognized moot court hub that fosters meaningful legal dialogues to produce outstanding advocates, judges, and legal scholars capable of influencing justice systems locally, regionally, and globally.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Areas of Practice Section -->
+    <section id="areas" class="py-16 bg-sky-600 text-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="text-3xl font-bold mb-4">Areas of Practice</h2>
+          <p class="text-xl">
+            Core activities that define our academic and practical approach
+          </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-lg shadow-lg overflow-hidden scale-in">
+            <div class="bg-sky-600 p-4">
+              <i class="fas fa-gavel text-white text-3xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-800 mb-3">
+                Moot Court Competitions
+              </h3>
+              <p class="text-gray-600 mb-4">
+                National trial advocacy, appellate advocacy, and arbitration
+                moots.
+              </p>
+              <ul class="space-y-2 text-gray-600">
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Trial advocacy simulations</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Appellate advocacy</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Arbitration moots</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg overflow-hidden scale-in">
+            <div class="bg-sky-600 p-4">
+              <i class="fas fa-book text-white text-3xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-800 mb-3">
+                Legal Research & Writing
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Memorial drafting, case analysis and legal opinions.
+              </p>
+              <ul class="space-y-2 text-gray-600">
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Memorial drafting</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Case analysis</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Legal opinions</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-white rounded-lg shadow-lg overflow-hidden scale-in">
+            <div class="bg-sky-600 p-4">
+              <i class="fas fa-comments text-white text-3xl"></i>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-800 mb-3">
+                Advocacy & Oral Submissions
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Oral arguments and rebuttals in national and international laws.
+              </p>
+              <ul class="space-y-2 text-gray-600">
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Oral arguments</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Rebuttals</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                  <span>Cross-examination</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specialized Areas -->
+        <div class="mt-12">
+          <h3 class="text-2xl font-bold mb-6 text-center fade-in">
+            Specialized Legal Areas
+          </h3>
+          <div class="grid md:grid-cols-4 gap-4">
+            <div
+              class="bg-white bg-opacity-10 rounded-lg p-4 text-center fade-in"
+            >
+              <i class="fas fa-globe text-3xl mb-2"></i>
+              <h4 class="font-semibold">Public International Law</h4>
+            </div>
+            <div
+              class="bg-white bg-opacity-10 rounded-lg p-4 text-center fade-in"
+            >
+              <i class="fas fa-hand-holding-heart text-3xl mb-2"></i>
+              <h4 class="font-semibold">Human Rights Law</h4>
+            </div>
+            <div
+              class="bg-white bg-opacity-10 rounded-lg p-4 text-center fade-in"
+            >
+              <i class="fas fa-balance-scale-left text-3xl mb-2"></i>
+              <h4 class="font-semibold">Constitutional Law</h4>
+            </div>
+            <div
+              class="bg-white bg-opacity-10 rounded-lg p-4 text-center fade-in"
+            >
+              <i class="fas fa-briefcase text-3xl mb-2"></i>
+              <h4 class="font-semibold">Commercial Law</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section with Carousel -->
+    <section id="gallery" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Gallery</h2>
+            <p class="text-xl text-gray-600">
+              Institution commitments and memorable moments from our
+              competitions
+            </p>
+          </div>
+
+          <!-- Main Carousel -->
+          <div
+            class="carousel-container bg-white rounded-lg shadow-xl overflow-hidden fade-in"
+          >
+            <div class="carousel-track" id="mainCarousel">
+              <!-- Slide 1: Image -->
+              <div class="carousel-slide">
+                <img
+                  src="images/slide7.jpeg"
+                />
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">
+                    MoCU
+                  </h3>
+                  <p class="text-lg mb-2">Faculty of Law</p>
+                  <p class="text-sm">Leading institution in legal education</p>
+                </div>
+              </div>
+
+              <!-- Slide 2: Video -->
+              <div class="carousel-slide">
+                <video
+                  id="video1"
+                  class="w-full h-full"
+                  poster="images/slide8.mp4"
+                >
+                  <div class="video-overlay">
+                    <div class="play-button" onclick="playVideo('video1')">
+                      <i class="fas fa-play text-2xl"></i>
+                    </div>
+                  </div>
+                </video>
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">
+                    Moot Court Competition 2025
+                  </h3>
+                  <p class="text-lg mb-2">National Championship Highlights</p>
+                  <p class="text-sm">
+                    Watch the best moments from our annual competition
+                  </p>
+                </div>
+              </div>
+
+              <!-- Slide 3: Image -->
+              <div class="carousel-slide">
+                <img
+                  src="images/Slide1.jpeg"
+                  alt="St. Augustine University"
+                />
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">
+                    St. Augustine University
+                  </h3>
+                  <p class="text-lg mb-2">School of Law</p>
+                  <p class="text-sm">Excellence in legal education</p>
+                </div>
+              </div>
+
+             
+
+              <!-- Slide 4: Image -->
+              <div class="carousel-slide">
+                <img
+                  src="images/slide4.jpeg"
+                  alt="Mzumbe University"
+                />
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">Mzumbe University</h3>
+                  <p class="text-lg mb-2">Faculty of Law</p>
+                  <p class="text-sm">Innovation in legal studies</p>
+                </div>
+              </div>
+
+               <!-- Slide 5: Image -->
+              <div class="carousel-slide">
+                <img
+                  src="images/slide5.jpeg"
+                  alt="Mzumbe University"
+                />
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">Moshi Cooperative University (MoCU)</h3>
+                  <p class="text-lg mb-2">Faculty of Law</p>
+                  <p class="text-sm">Innovation in legal studies</p>
+                </div>
+              </div>
+
+               <!-- Slide 6: Image -->
+              <div class="carousel-slide">
+                <img
+                  src="images/slide2.jpeg"
+                  alt="Mzumbe University"
+                />
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">Moshi Cooperative University (MoCU)</h3>
+                  <p class="text-lg mb-2">Faculty of Law</p>
+                  <p class="text-sm">Innovation in legal studies</p>
+                </div>
+              </div>
+
+               <!-- Slide 7: Image -->
+              <div class="carousel-slide">
+                <img
+                  src="images/slide6.jpeg"
+                  alt="Moshi Cooperative University (MoCU)"
+                />
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">Moshi Cooperative University (MoCU)</h3>
+                  <p class="text-lg mb-2">Faculty of Law</p>
+                  <p class="text-sm">Innovation in legal studies</p>
+                </div>
+              </div>
+
+               <!-- Slide 8: Image -->
+                <div class="carousel-slide">
+                <img
+                  src="images/slide3.jpeg"
+                  alt="Moshi Cooperative University (MoCU)"
+                />
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">Moshi Cooperative University (MoCU)</h3>
+                  <p class="text-lg mb-2">Faculty of Law</p>
+                  <p class="text-sm">Innovation in legal studies</p>
+                </div>
+              </div>
+
+              <!-- Slide 9: Image -->
+                <div class="carousel-slide">
+                <img
+                  src="images/slide9.jpeg"
+                  alt="Ruaha Catholic University (RUCU)"
+                />
+                <div class="carousel-overlay">
+                  <h3 class="text-2xl font-bold mb-2">Ruaha Catholic University (RUCU)</h3>
+                  <p class="text-lg mb-2">Faculty of Law</p>
+                  <p class="text-sm">Innovation in legal studies</p>
+                </div>
+              </div>
+             
+            </div>
+
+            <!-- Carousel Controls -->
+            <div class="carousel-controls">
+              <button class="carousel-control prev" onclick="moveCarousel(-1)">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="carousel-control next" onclick="moveCarousel(1)">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carousel Indicators -->
+          <div class="carousel-indicators" id="carouselIndicators">
+            <button
+              class="carousel-indicator active"
+              onclick="goToSlide(0)"
+            ></button>
+            <button class="carousel-indicator" onclick="goToSlide(1)"></button>
+            <button class="carousel-indicator" onclick="goToSlide(2)"></button>
+            <button class="carousel-indicator" onclick="goToSlide(3)"></button>
+            <button class="carousel-indicator" onclick="goToSlide(4)"></button>
+            <button class="carousel-indicator" onclick="goToSlide(5)"></button>
+            <button class="carousel-indicator" onclick="goToSlide(6)"></button>
+            <button class="carousel-indicator" onclick="goToSlide(7)"></button>
+            <button class="carousel-indicator" onclick="goToSlide(8)"></button>
+            <button class="carousel-indicator" onclick="goToSlide(9)"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Areas of Interest Section -->
+    <section id="interests" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+              Areas of Interest
+            </h2>
+            <p class="text-xl text-gray-600">
+              Specialized legal areas we focus on
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Interest Card 1 -->
+            <div
+              class="interest-card bg-white rounded-lg shadow-lg overflow-hidden fade-in"
+            >
+              <div
+                class="bg-gradient-to-r from-sky-500 to-sky-600 p-6 text-white"
+              >
+                <i class="fas fa-microchip text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold">Technology, Cyber & AI Law</h3>
+              </div>
+              <div class="p-6">
+                <p class="text-gray-600 mb-4">
+                  Exploring legal frameworks surrounding emerging technologies,
+                  cybersecurity, and artificial intelligence. This area
+                  addresses issues of data privacy, digital rights, and
+                  regulatory challenges in the digital age.
+                </p>
+                <ul class="space-y-2 text-gray-600">
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Data protection and privacy</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Cybercrime legislation</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>AI ethics and governance</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interest Card 2 -->
+            <div
+              class="interest-card bg-white rounded-lg shadow-lg overflow-hidden fade-in"
+            >
+              <div
+                class="bg-gradient-to-r from-sky-500 to-sky-600 p-6 text-white"
+              >
+                <i class="fas fa-handshake text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold">
+                  International Commercial Arbitration & Investment Law
+                </h3>
+              </div>
+              <div class="p-6">
+                <p class="text-gray-600 mb-4">
+                  Focusing on dispute resolution mechanisms in international
+                  commerce and investment. This area examines arbitration
+                  procedures, investment treaties, and cross-border business
+                  transactions.
+                </p>
+                <ul class="space-y-2 text-gray-600">
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>International arbitration procedures</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Investment treaty law</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Commercial dispute resolution</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interest Card 3 -->
+            <div
+              class="interest-card bg-white rounded-lg shadow-lg overflow-hidden fade-in"
+            >
+              <div
+                class="bg-gradient-to-r from-sky-500 to-sky-600 p-6 text-white"
+              >
+                <i class="fas fa-leaf text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold">
+                  Environmental & Climate Change Law
+                </h3>
+              </div>
+              <div class="p-6">
+                <p class="text-gray-600 mb-4">
+                  Addressing legal frameworks for environmental protection and
+                  climate change mitigation. This area explores international
+                  environmental agreements, climate justice, and sustainable
+                  development law.
+                </p>
+                <ul class="space-y-2 text-gray-600">
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Climate change legislation</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Environmental protection</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Sustainable development</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Interest Card 4 -->
+            <div
+              class="interest-card bg-white rounded-lg shadow-lg overflow-hidden fade-in"
+            >
+              <div
+                class="bg-gradient-to-r from-sky-500 to-sky-600 p-6 text-white"
+              >
+                <i class="fas fa-building text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold">Corporate / Company Law</h3>
+              </div>
+              <div class="p-6">
+                <p class="text-gray-600 mb-4">
+                  Examining legal structures governing corporations and business
+                  entities. This area covers corporate governance, mergers and
+                  acquisitions, and regulatory compliance for businesses.
+                </p>
+                <ul class="space-y-2 text-gray-600">
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Corporate governance</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Business regulations</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-sky-600 mt-1 mr-2"></i>
+                    <span>Company formation and compliance</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moot Court Problems Section -->
+    <section class="py-16 bg-sky-600">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-white mb-4">
+              Moot Court Problems
+            </h2>
+            <p class="text-xl text-white">
+              Challenging case scenarios for our competitions
+            </p>
+          </div>
+          <div class="bg-white rounded-lg shadow-xl p-8 fade-in">
+            <div class="mb-6">
+              <div class="flex items-center mb-6">
+                <div class="bg-sky-600 text-white rounded-full p-3 mr-4">
+                  <i class="fas fa-gavel text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800">
+                  PIONEER’S MOOT COURT HUB INTERNATIONAL HUMANITARIAN LAW MOOT-PROBLEM 2026
+                </h3>
+              </div>
+            </div>
+              
+            <!-- SECTION 1: Political & Constitutional Crisis -->
+            <div class="border-b-2 border-sky-600 pb-6 mb-6">
+                <h4 class="text-lg font-bold text-gray-800 mb-3">
+                    <i class="fas fa-landmark text-sky-600 mr-2"></i>
+                    Political Crisis & Discriminatory Policy
+                </h4>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                  The Independent Republic of Miken is a state with four main ethnic groups, with the Bhanchugu tribe historically holding power. Following the assassination of inclusive President Raven Dove in 2006, Vice-President Anuwar Rahin seized power. He implemented the "Freedom Fighters (Permanent Protection) Policy," systematically excluding the Bhang'ondi tribe (50% of the population) from political, social, and economic life.
+
+                  <br/><br/>
+                  In 2010, Bhang'ondi citizens began peaceful protests demanding an end to these discriminatory policies. The government responded with extreme police violence, leading to civilian deaths and the suppression of media.
+                </p>
+            </div>
+
+            <!-- SECTION 2: Escalation & Armed Conflict -->
+            <div class="border-b-2 border-sky-600 pb-6 mb-6">
+                <h4 class="text-lg font-bold text-gray-800 mb-3">
+                    <i class="fas fa-fighter-jet text-sky-600 mr-2"></i>
+                    Armed Conflict & Humanitarian Violations
+                </h4>
+                <p class="text-gray-600 mb-4 leading-relaxed">
+                  In response, the Bhang'ondi Liberation Front Party (BLFP) formed, eventually militarizing into the Bhang'ondi Liberation and Rebellion Army (BLRA) under General Busisa Matrich. The BLRA seized control of resource-rich Itiribe County, specifically the strategic Mogesa Gold Mine. They also established a logistics center near the border with the United Republic of Flinton.
+
+                  <br/><br/>
+                  Tensions escalated when President Anuwar declared a "War on Terror," mobilizing the MPDF. A government offensive on the BLRA training camp resulted in significant civilian casualties. International allegations suggest Flinton is financing and arming the BLRA, adding a complex international dimension to the internal conflict.
+                </p>
+            </div>
+
+            <div class="text-center mt-12">
+              <a href="problem.pdf" download class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
+                <i class="fas fa-download mr-2"></i> Download the Full Moot Problem 
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Moot Court Rules Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+              Moot Court Rules
+            </h2>
+            <p class="text-xl text-gray-600">
+              Guidelines and regulations for our competitions
+            </p>
+          </div>
+          <div class="bg-sky-600 rounded-lg shadow-xl p-8 fade-in">
+            <div class="mb-6">
+              <div class="flex items-center mb-6">
+                <div class="bg-white text-sky-600 rounded-full p-3 mr-4">
+                  <i class="fas fa-book text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">
+                  Competition Guidelines
+                </h3>
+              </div>
+              <p class="text-white mb-6">
+                Participants in the Pioneers Moot Court Hub competitions must
+                adhere to the following rules and regulations:
+              </p>
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white bg-opacity-10 rounded-lg p-4">
+                  <ol class="list-decimal list-inside space-y-3 text-white">
+                    <li>
+                      All teams must consist of exactly two members as specified
+                      in the registration form.
+                    </li>
+                    <li>
+                      Written memorials must be submitted by the deadline
+                      specified in the competition schedule.
+                    </li>
+                    <li>
+                      Oral arguments will be limited to 20 minutes per team (10
+                      minutes per speaker).
+                    </li>
+                  </ol>
+                </div>
+                <div class="bg-white bg-opacity-10 rounded-lg p-4">
+                  <ol
+                    class="list-decimal list-inside space-y-3 text-white"
+                    start="4"
+                  >
+                    <li>
+                      Participants must maintain professional decorum throughout
+                      the competition.
+                    </li>
+                    <li>
+                      Research should rely primarily on authoritative legal
+                      sources and precedents.
+                    </li>
+                    <li>
+                      All communication with competition organizers must be
+                      conducted through official channels.
+                    </li>
+                    <li>Decisions of the judges are final and binding.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-white bg-opacity-10 rounded-lg p-6 border-l-4 border-white"
+            >
+              <h4 class="font-bold text-white mb-3 flex items-center">
+                <i class="fas fa-info-circle mr-2"></i>
+                Questions and Clarifications
+              </h4>
+              <p class="text-white">
+                Participants may submit questions regarding the moot problem
+                through the official communication channel. All questions and
+                responses will be shared with all participating teams to ensure
+                fairness and transparency.
+              </p>
+            </div>
+             <!--DOWNLOAD BUTTON -->
+            <div class="text-center mt-8">
+              <a href="path/to/rules.pdf" class="bg-white text-sky-600 font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
+                <i class="fas fa-download mr-2"></i> Download Moot Court Rules
+              </a>
+            </div>
+          </div>
+          
+        </div>
+       
+      </div>
+    </section>
+
+    <!-- Team Registration Section -->
+    <section id="registration" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+              Team Registration
+            </h2>
+            <p class="text-xl text-gray-600">
+              Register your team for the upcoming competition
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-lg shadow-lg p-8 fade-in relative overflow-hidden"
+          >
+            <!-- Success Message Overlay (Hidden by default) -->
+            <div
+              id="registration-success"
+              class="absolute inset-0 bg-white z-20 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity duration-500"
+            >
+              <div class="bg-green-100 text-green-700 p-8 rounded-full mb-6">
+                <i class="fas fa-check-circle text-6xl"></i>
+              </div>
+              <h3 class="text-3xl font-bold text-gray-800 mb-4">
+                Registration Successful!
+              </h3>
+              <p class="text-xl text-gray-600 mb-8 text-center px-4">
+                Thank you for registering. We have received your team details
+                and will contact you soon with further competition details.
+              </p>
+              <button
+                onclick="resetForm()"
+                class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-8 rounded-full transition duration-300"
+              >
+                Register Another Team
+              </button>
+            </div>
+
+            <form id="team-registration-form" class="space-y-8">
+              <!-- Team Information -->
+              <div class="member-section">
+                <h3
+                  class="text-xl font-bold text-gray-800 mb-4 flex items-center"
+                >
+                  <i class="fas fa-users-cog text-sky-600 mr-2"></i> Team
+                  Information
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      for="team-name"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Team Name</label
+                    >
+                    <input
+                      type="text"
+                      id="team-name"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter your team name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="team-institution"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Institution</label
+                    >
+                    <input
+                      type="text"
+                      id="team-institution"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter your institution"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Team Member 1 -->
+              <div class="member-section">
+                <h3
+                  class="text-xl font-bold text-gray-800 mb-4 flex items-center"
+                >
+                  <i class="fas fa-user-graduate text-sky-600 mr-2"></i> Team
+                  Member 1
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      for="member1-name"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Name</label
+                    >
+                    <input
+                      type="text"
+                      id="member1-name"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter full name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="member1-institution"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Institution</label
+                    >
+                    <input
+                      type="text"
+                      id="member1-institution"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter institution"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="member1-year"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Year of Study</label
+                    >
+                    <select
+                      id="member1-year"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow bg-white"
+                    >
+                      <option value="" disabled selected>Select year</option>
+                      <option value="1">First Year</option>
+                      <option value="2">Second Year</option>
+                      <option value="3">Third Year</option>
+                      <option value="4">Fourth Year</option>
+                      <option value="5">Fifth Year</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="member1-email"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Email Address</label
+                    >
+                    <input
+                      type="email"
+                      id="member1-email"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter email address"
+                    />
+                  </div>
+                  <div class="md:col-span-2">
+                    <label
+                      for="member1-phone"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Phone Number</label
+                    >
+                    <input
+                      type="tel"
+                      id="member1-phone"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter phone number"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Team Member 2 -->
+              <div class="member-section">
+                <h3
+                  class="text-xl font-bold text-gray-800 mb-4 flex items-center"
+                >
+                  <i class="fas fa-user-graduate text-sky-600 mr-2"></i> Team
+                  Member 2
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label
+                      for="member2-name"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Name</label
+                    >
+                    <input
+                      type="text"
+                      id="member2-name"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter full name"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="member2-institution"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Institution</label
+                    >
+                    <input
+                      type="text"
+                      id="member2-institution"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter institution"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="member2-year"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Year of Study</label
+                    >
+                    <select
+                      id="member2-year"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow bg-white"
+                    >
+                      <option value="" disabled selected>Select year</option>
+                      <option value="1">First Year</option>
+                      <option value="2">Second Year</option>
+                      <option value="3">Third Year</option>
+                      <option value="4">Fourth Year</option>
+                      <option value="5">Fifth Year</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label
+                      for="member2-email"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Email Address</label
+                    >
+                    <input
+                      type="email"
+                      id="member2-email"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter email address"
+                    />
+                  </div>
+                  <div class="md:col-span-2">
+                    <label
+                      for="member2-phone"
+                      class="block text-gray-700 font-medium mb-2"
+                      >Phone Number</label
+                    >
+                    <input
+                      type="tel"
+                      id="member2-phone"
+                      required
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition-shadow"
+                      placeholder="Enter phone number"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Terms and Submit -->
+              <div class="pt-6">
+                <div class="flex items-center mb-6">
+                  <input
+                    type="checkbox"
+                    id="terms"
+                    required
+                    class="w-5 h-5 text-sky-600 border-gray-300 rounded focus:ring-sky-500"
+                  />
+                  <label for="terms" class="ml-2 text-gray-700"
+                    >I agree to the competition rules and terms</label
+                  >
+                </div>
+
+                <div class="text-center">
+                  <button
+                    type="submit"
+                    id="submit-btn"
+                    class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-12 rounded-full transition duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center mx-auto"
+                  >
+                    <span>Submit Registration</span>
+                    <i class="fas fa-paper-plane ml-2"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership & Management Section (Combined) -->
+    <section id="team" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+              Leadership & Management
+            </h2>
+            <p class="text-xl text-gray-600">
+              Our strength lies in a dedicated, disciplined, and visionary team
+              committed to excellence
+            </p>
+          </div>
+
+          <!-- Team Members -->
+          <div>
+            <h3
+              class="text-2xl font-bold text-center mb-8 text-gray-800 fade-in"
+            >
+              Meet Our Team
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8">
+              <!-- President/Director -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                    src="images/President.jpeg"
+                    alt="President/Director"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl text-sky-200 font-bold">
+                      PRAYGOD N. MOSHI
+                    </h3>
+                    <p class="text-sm">Chairperson</p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Overall leadership and strategic direction. Represents the
+                    Hub internally and externally.
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Vice President/Deputy Director -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                     src="images/Vice-chair.jpeg"
+                    alt="Vice President/Deputy Director"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl font-bold">Khalid Athuman Shabani</h3>
+                    <p class="text-sm">Vice Chairperson</p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Assists the President. Oversees daily operations and
+                    programs.
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Secretary General -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                     src="images/SecretaryGeneral.jpeg"
+                    alt="Secretary General"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl font-bold">Minyaro Boniphace Kisika</h3>
+                    <p class="text-sm">Secretary General</p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Administration and record keeping. Minutes, correspondence,
+                    and documentation.
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Director of Moot Court Programs -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                     src="images/member1.jpeg"
+                    alt="Director of Moot Court Programs"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl font-bold">Honorina John Shirima </h3>
+                    <p class="text-sm">Member</p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Member
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Director of Research & Publications -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                    src="images/member2.jpeg"
+                    alt="Director of Research & Publications"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl font-bold">FABIAN LUDOVIC</h3>
+                    <p class="text-sm">Member</p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Member
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Treasurer / Finance Officer -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                    src="images/member3.jpeg"
+                    alt="Treasurer / Finance Officer"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                     <h3 class="text-xl font-bold">GODWIN D NANGELA</h3>
+                    <p class="text-sm">Member</p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Member
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Public Relations & Communications Officer -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                    src="images/member4.jpeg"
+                    alt="Public Relations & Communications Officer"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl font-bold">Mohamed Hamis Lukwaro</h3>
+                    <p class="text-sm">
+                      Member
+                    </p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Member
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Training & Capacity Building Coordinator -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                    src="images/member5.jpeg"
+                    alt="Training & Capacity Building Coordinator"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl font-bold">John Ngaiza</h3>
+                    <p class="text-sm">
+                     Member
+                    </p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Member
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Additional Team Member -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                    src="images/member6.jpeg"
+                    alt="Legal Advisor"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl font-bold">Salome Edwin Gonelimali </h3>
+                    <p class="text-sm">Member</p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Member
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Training & Capacity Building Coordinator -->
+              <div class="team-card bg-white shadow-lg fade-in">
+                <div class="relative overflow-hidden h-64">
+                  <img
+                    src="images/member7.jpeg"
+                    alt="Training & Capacity Building Coordinator"
+                    class="team-img w-full h-full object-cover"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-60"
+                  ></div>
+                  <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+                    <h3 class="text-xl font-bold">YAZIDU MCHOMDODO</h3>
+                    <p class="text-sm">
+                     Member
+                    </p>
+                  </div>
+                </div>
+                <div class="p-6">
+                  <p class="text-gray-600 mb-4">
+                    Member
+                  </p>
+                  <div class="flex space-x-3">
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="text-sky-600 hover:text-sky-800 transition"
+                    >
+                      <i class="fab fa-whatsapp text-xl"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!--News and Current Events Section -->
+      <section class="container mx-auto px-4 py-12" id="news">
+ <!-- VIEW 1: News Grid -->
+        <div id="news-list-view" class="fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">News & Current Events</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Latest updates on competitions, collaborations, and academic achievements.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- News Item 1 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col">
+                    <div class="relative h-56">
+                        <img src="images/Slide7.jpeg" alt="Moot Court" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-blue-600 text-white px-3 py-1 text-xs font-bold rounded uppercase tracking-wide">Featured</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="far fa-calendar-alt mr-2"></i> July 2025
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">LL.B (Year 3) Moot Court Competition Triumph</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-3">
+                            Intense competitions held between June and July 2025 saw passionate displays of legal knowledge. The winning team of eight students has advanced.
+                        </p>
+                        
+                        <!-- FIXED: Changed to <a> tag with javascript:void(0) -->
+                        <a href="javascript:void(0)" onclick="openArticle(1)" class="mt-auto w-full block text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition duration-300">
+                            Read More
+                        </a>
+                    </div>
+                </article>
+
+                <!-- News Item 2 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col">
+                    <div class="relative h-56">
+                        <img src="images/news2.jpeg" alt="ICRC" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="far fa-calendar-alt mr-2"></i> June 2025
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Preparation for ICRC 2025</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-3">
+                            Through dedicated project preparation, teams secured opportunities to compete at the ICRC 2025 at Dar-es-Salaam Whitesands Hotel.
+                        </p>
+                        
+                        <!-- FIXED: Changed to <a> tag -->
+                        <a href="javascript:void(0)" onclick="openArticle(2)" class="mt-auto w-full block text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition duration-300">
+                            Read More
+                        </a>
+                    </div>
+                </article>
+
+                <!-- News Item 3 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col">
+                    <div class="relative h-56">
+                        <img src="images/news3.jpeg" alt="Collaboration" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="far fa-calendar-alt mr-2"></i> May 2025
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Ruaha Catholic University Faculty Collaboration</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-3">
+                            Staff members from the Faculty of Law joined hands with other faculties in a unified program to enhance cooperation.
+                        </p>
+                        
+                        <!-- FIXED: Changed to <a> tag -->
+                        <a href="javascript:void(0)" onclick="openArticle(3)" class="mt-auto w-full block text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition duration-300">
+                            Read More
+                        </a>
+                    </div>
+                </article>
+
+                <!-- News Item 4 -->
+                <article class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col">
+                    <div class="relative h-56">
+                        <img src="images/news4.jpeg" alt="Trial Competition" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="far fa-calendar-alt mr-2"></i> October 20, 2024
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Trial Competition at Victories</h3>
+                        <p class="text-gray-600 mb-6 line-clamp-3">
+                            A successful trial competition took place on the 19th and 20th of October 2024 at Victories, providing practical experience.
+                        </p>
+                        
+                        <!-- FIXED: Changed to <a> tag -->
+                        <a href="javascript:void(0)" onclick="openArticle(4)" class="mt-auto w-full block text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded transition duration-300">
+                            Read More
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        <!-- VIEW 2: Full Article -->
+        <div id="article-view" class="hidden fade-in max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-sm">
+            
+            <!-- FIXED: Back Button as <a> tag -->
+            <a href="javascript:void(0)" onclick="closeArticle()" class="mb-6 inline-flex items-center text-blue-600 font-semibold hover:text-blue-800 transition">
+                <i class="fas fa-arrow-left mr-2"></i> Back to News
+            </a>
+
+            <div id="dynamic-article-content">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+
+
+      </section>
+
+        
+    
+
+    <!-- Testimonials Section - Corrected -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="text-3xl font-bold text-gray-800 mb-4">
+            What Our Members Say
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- Member 1 -->
+          <div
+            class="bg-white rounded-lg shadow-lg p-8 flex flex-col h-full fade-in"
+          >
+            <div class="mb-4">
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+            </div>
+            <p class="text-gray-600 mb-6 flex-grow italic">
+              "Pioneers Moot Court Hub transformed my legal career. The rigorous
+              training and mentorship prepared me for real courtroom
+              challenges."
+            </p>
+            <div
+              class="flex items-center mt-auto pt-4 border-t border-gray-100"
+            >
+              <img
+                src="images/member2.jpeg"
+                alt="Member"
+                class="w-12 h-12 rounded-full mr-4 object-cover"
+              />
+              <div>
+                <h4 class="font-bold text-gray-800">Fabian ludovick</h4>
+                <p class="text-sm text-gray-600">Member</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Member 2 -->
+          <div
+            class="bg-white rounded-lg shadow-lg p-8 flex flex-col h-full fade-in"
+          >
+            <div class="mb-4">
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+            </div>
+            <p class="text-gray-600 mb-6 flex-grow italic">
+              "The international moot court competitions I participated in
+              through the Hub opened doors to global opportunities I never
+              imagined."
+            </p>
+            <div
+              class="flex items-center mt-auto pt-4 border-t border-gray-100"
+            >
+              <img
+                src="images/member5.jpeg"
+                alt="Member"
+                class="w-12 h-12 rounded-full mr-4 object-cover"
+              />
+              <div>
+                <h4 class="font-bold text-gray-800">John Ngaiza</h4>
+                <p class="text-sm text-gray-600">Current Member</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Member 3 -->
+          <div
+            class="bg-white rounded-lg shadow-lg p-8 flex flex-col h-full fade-in"
+          >
+            <div class="mb-4">
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+              <i class="fas fa-star text-yellow-400"></i>
+            </div>
+            <p class="text-gray-600 mb-6 flex-grow italic">
+              "The research and writing skills I developed at Pioneers have been
+              invaluable in my legal career. I highly recommend it to all law
+              students."
+            </p>
+            <div
+              class="flex items-center mt-auto pt-4 border-t border-gray-100"
+            >
+              <img
+                src="images/member1.jpeg"
+                alt="Member"
+                class="w-12 h-12 rounded-full mr-4 object-cover"
+              />
+              <div>
+                <h4 class="font-bold text-gray-800">Honorina John Shirima</h4>
+                <p class="text-sm text-gray-600">Current Member</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-sky-600 text-white">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12 fade-in">
+            <h2 class="text-3xl font-bold mb-4">Get In Touch</h2>
+            <p class="text-xl">Join us in shaping future of legal education</p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="slide-in-left">
+              <h3 class="text-xl font-bold mb-4">Contact Information</h3>
+              <div class="space-y-4">
+                <div class="flex items-center">
+                  <i class="fas fa-map-marker-alt mr-4 text-xl"></i>
+                  <p>Gangilonga, Iringa, Tanzania</p>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-phone mr-4 text-xl"></i>
+                  <p>+255755697954</p>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-envelope mr-4 text-xl"></i>
+                  <p>pioneersmootcourt@gmail.com</p>
+                </div>
+                <div class="flex items-center">
+                  <i class="fas fa-clock mr-4 text-xl"></i>
+                  <p>Mon-Fri: 9:00 AM - 4:00 PM<br />Sat: 10:00 AM - 2:00 PM</p>
+                </div>
+              </div>
+              <div class="mt-6">
+                <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                  <a
+                    href="#"
+                    class="bg-white text-sky-600 rounded-full p-3 hover:bg-gray-100 transition"
+                  >
+                    <i class="fab fa-facebook-f"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="bg-white text-sky-600 rounded-full p-3 hover:bg-gray-100 transition"
+                  >
+                    <i class="fab fa-twitter"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="bg-white text-sky-600 rounded-full p-3 hover:bg-gray-100 transition"
+                  >
+                    <i class="fab fa-instagram"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="bg-white text-sky-600 rounded-full p-3 hover:bg-gray-100 transition"
+                  >
+                    <i class="fab fa-linkedin-in"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="slide-in-right">
+              <h3 class="text-xl font-bold mb-4">Send Us a Message</h3>
+              <form class="space-y-4">
+                <input
+                  type="text"
+                  class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none"
+                  placeholder="Your Name"
+                />
+                <input
+                  type="email"
+                  class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none"
+                  placeholder="Your Email"
+                />
+                <textarea
+                  class="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none"
+                  rows="4"
+                  placeholder="Your Message"
+                ></textarea>
+                <button
+                href="mailto:someone@example.com"
+                  type="button"
+                  class="bg-white text-sky-600 font-bold py-2 px-6 rounded-lg hover:bg-gray-100 transition"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-4 md:mb-0">
+            <div class="flex items-center mb-2">
+              <div class="bg-sky-600 text-white rounded-full p-2 mr-2">
+                <i class="fas fa-balance-scale"></i>
+              </div>
+              <h3 class="text-xl font-bold">Pioneers Moot Court Hub</h3>
+            </div>
+            <p class="text-gray-400">Learn and Practise</p>
+          </div>
+          <div class="text-center md:text-right">
+            <p class="text-gray-400 mb-2">
+              &copy; 2026 Pioneers Moot Court Hub. All Rights Reserved.
+            </p>
+            <p class="text-gray-400 text-sm">Designed by Bobvin Solutions</p>
+            <div class="mt-2">
+              <a href="#" class="text-gray-400 hover:text-white mr-4"
+                >Privacy Policy</a
+              >
+              <a href="#" class="text-gray-400 hover:text-white"
+                >Terms of Service</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out"
+    >
+      <div class="flex flex-col h-full">
+        <div class="flex justify-between items-center p-4 border-b">
+          <div class="flex items-center">
+            <div class="bg-sky-600 text-white rounded-full p-3 mr-3">
+              <i class="fas fa-balance-scale text-xl"></i>
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold text-gray-800">
+                Pioneers Moot Court
+              </h1>
+              <p class="text-xs text-gray-600">Learn and Practise</p>
+            </div>
+          </div>
+          <button
+            id="close-mobile-menu"
+            class="text-gray-700 hover:text-sky-600 transition"
+          >
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        <nav class="flex-1 overflow-y-auto p-4">
+          <a
+            href="#home"
+            class="block py-3 px-4 text-gray-700 hover:bg-sky-50 hover:text-sky-600 rounded-lg transition"
+            >Home</a
+          >
+          <div class="py-3 px-4 text-gray-700 font-medium">
+            Areas of Practice
+          </div>
+          <a
+            href="#areas"
+            class="block py-2 pl-8 text-gray-600 hover:bg-sky-50 hover:text-sky-600 rounded transition"
+            >Moot Court Competitions</a
+          >
+          <a
+            href="#areas"
+            class="block py-2 pl-8 text-gray-600 hover:bg-sky-50 hover:text-sky-600 rounded transition"
+            >Legal Research & Writing</a
+          >
+          <a
+            href="#areas"
+            class="block py-2 pl-8 text-gray-600 hover:bg-sky-50 hover:text-sky-600 rounded transition"
+            >Advocacy & Oral Submissions</a
+          >
+          <a
+            href="#about"
+            class="block py-3 px-4 text-gray-700 hover:bg-sky-50 hover:text-sky-600 rounded-lg transition"
+            >About Us</a
+          >
+          <a
+            href="#team"
+            class="block py-3 px-4 text-gray-700 hover:bg-sky-50 hover:text-sky-600 rounded-lg transition"
+            >Our Team</a
+          >
+          <a
+            href="#gallery"
+            class="block py-3 px-4 text-gray-700 hover:bg-sky-50 hover:text-sky-600 rounded-lg transition"
+            >Gallery</a
+          >
+          <a
+            href="#interests"
+            class="block py-3 px-4 text-gray-700 hover:bg-sky-50 hover:text-sky-600 rounded-lg transition"
+            >Areas of Interest</a
+          >
+          <a
+            href="#registration"
+            class="block py-3 px-4 text-gray-700 hover:bg-sky-50 hover:text-sky-600 rounded-lg transition"
+            >Registration</a
+          >
+          <a
+            href="#news"
+            class="block py-3 px-4 text-gray-700 hover:bg-sky-50 hover:text-sky-600 rounded-lg transition"
+            >News & Events</a
+          >
+          <a
+            href="#contact"
+            class="block py-3 px-4 text-gray-700 hover:bg-sky-50 hover:text-sky-600 rounded-lg transition"
+            >Contact</a
+          >
+        </nav>
+        <div class="p-4 border-t">
+          <button
+            class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-6 rounded-full transition duration-300"
+          >
+            Join Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+          navbar.classList.remove("nav-transparent");
+          navbar.classList.add("nav-solid");
+        } else {
+          navbar.classList.remove("nav-solid");
+          navbar.classList.add("nav-transparent");
+        }
+      });
+
+      // Mobile menu toggle
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const closeMobileMenu = document.getElementById("close-mobile-menu");
+
+        mobileMenuToggle.addEventListener("click", function () {
+          mobileMenu.classList.remove("translate-x-full");
+        });
+
+        closeMobileMenu.addEventListener("click", function () {
+          mobileMenu.classList.add("translate-x-full");
+        });
+
+        // Close mobile menu when clicking on a link
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", function () {
+            mobileMenu.classList.add("translate-x-full");
+          });
+        });
+      });
+
+      // Scroll animations
+      document.addEventListener("DOMContentLoaded", function () {
+        const observerOptions = {
+          root: null,
+          rootMargin: "0px",
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        }, observerOptions);
+
+        // Observe all elements with animation classes
+        document
+          .querySelectorAll(
+            ".fade-in, .slide-in-left, .slide-in-right, .scale-in"
+          )
+          .forEach((el) => {
+            observer.observe(el);
+          });
+      });
+
+      // Carousel functionality
+      let currentSlide = 0;
+      const track = document.getElementById("mainCarousel");
+      const indicators = document.querySelectorAll(".carousel-indicator");
+      const totalSlides = 9;
+
+      function updateCarousel() {
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+        // Update indicators
+        indicators.forEach((indicator, index) => {
+          if (index === currentSlide) {
+            indicator.classList.add("active");
+          } else {
+            indicator.classList.remove("active");
+          }
+        });
+      }
+
+      function moveCarousel(direction) {
+        currentSlide += direction;
+        if (currentSlide < 0) {
+          currentSlide = totalSlides - 1;
+        } else if (currentSlide >= totalSlides) {
+          currentSlide = 0;
+        }
+        updateCarousel();
+      }
+
+      function goToSlide(index) {
+        currentSlide = index;
+        updateCarousel();
+      }
+
+      // Add click handlers to indicators
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener("click", () => goToSlide(index));
+      });
+
+      // Auto-play carousel
+      function autoPlayCarousel() {
+        setInterval(() => {
+          moveCarousel(1);
+        }, 8000);
+      }
+
+      // Play video function
+      function playVideo(videoId) {
+        const video = document.getElementById(videoId);
+        const overlay = video.nextElementSibling;
+        video.play();
+        overlay.style.display = "none";
+      }
+
+      // Initialize carousel
+      updateCarousel();
+      autoPlayCarousel();
+
+      // Registration Form Logic
+      document
+        .getElementById("team-registration-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const submitBtn = document.getElementById("submit-btn");
+          const originalText = submitBtn.innerHTML;
+
+          // Simulate processing
+          submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Processing...';
+          submitBtn.disabled = true;
+
+          setTimeout(() => {
+            // Show success overlay
+            const successOverlay = document.getElementById(
+              "registration-success"
+            );
+            successOverlay.classList.remove("opacity-0", "pointer-events-none");
+
+            // Reset button
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }, 1500);
+        });
+
+      function resetForm() {
+        document.getElementById("team-registration-form").reset();
+        const successOverlay = document.getElementById("registration-success");
+        successOverlay.classList.add("opacity-0", "pointer-events-none");
+      }
+
+      // Smooth scroll to specific news item
+      function scrollToNews(event, targetId) {
+        event.preventDefault();
+        const targetElement = document.getElementById(targetId);
+
+        if (targetElement) {
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById("mobile-menu");
+          if (!mobileMenu.classList.contains("translate-x-full")) {
+            mobileMenu.classList.add("translate-x-full");
+          }
+
+          // Scroll to element
+          targetElement.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+
+          // Highlight effect
+          targetElement.classList.add(
+            "ring-4",
+            "ring-sky-500",
+            "ring-opacity-50",
+            "transform",
+            "scale-105"
+          );
+          setTimeout(() => {
+            targetElement.classList.remove(
+              "ring-4",
+              "ring-sky-500",
+              "ring-opacity-50",
+              "transform",
+              "scale-105"
+            );
+          }, 2000);
+        }
+      }
+      // News Article View Logic
+
+       // 1. Data for your specific news items
+        const articlesData = {
+            1: {
+                title: "A Summer of Legal Excellence",
+                date: "June, 2025",
+                image: "images/Slide7.jpeg",
+                content: `
+                    <div class="text-sm text-sky-600 font-bold mb-2 uppercase tracking-wide">Achievements</div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">"A Summer of Legal Excellence</h1>
+                    <div class="flex items-center text-gray-500 mb-8 border-b pb-6">
+                        <i class="far fa-calendar mr-2"></i> June 20, 2023
+                    </div>
+                    <img src="images/Slide6.jpeg" alt="Winning Team" class="w-full h-80 object-cover rounded-lg mb-8 shadow-md">
+                    
+                    <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                        <p class="mb-6">Between June and July 2025, the campus became a battlefield of intellect and oratory during the LL.B (Year 3) Moot Court Competition. These intense rounds saw third-year students go head-to-head, showcasing a passionate mastery of complex legal theories and courtroom etiquette. The rigorous schedule tested the participants' stamina and research capabilities, pushing them to move beyond textbooks and engage in the high-stakes environment of simulated litigation.</p>
+                        
+                        <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Champions Advance to the Global Stage</h3>
+                        <p class="mb-6">After weeks of grueling oral arguments and meticulous memorial drafting, a winning team of eight standout students has emerged victorious. This elite group’s triumph marks a significant milestone in their academic careers, earning them the prestigious opportunity to advance to the next level of competition. As they prepare to represent the institution, these future advocates are now set to bring their refined legal expertise to a broader arena, ready to influence the legal landscape on a regional and international scale.</p>
+                        
+                        <blockquote class="border-l-4 border-sky-600 pl-6 italic text-gray-600 my-8 bg-gray-50 py-4 pr-4 rounded-r">
+                            "The level of dedication displayed over these two months was unprecedented; our students didn't just argue points of law, they engaged in the kind of legal dialogues that define the future of our justice systems." — Professor Alan Grant, Faculty Advisor
+                        </blockquote>
+
+                        <p>The team returns home with the gold medal and a prestigious grant for the university's legal department. Applications for next year's Moot Court Hub open this September.</p>
+                    </div>
+                `
+            },
+            2: {
+                title: "Strategic Preparation in June",
+                date: "June, 2025",
+                image: "images/news2.jpeg",
+                content: `
+                    <div class="text-sm text-sky-600 font-bold mb-2 uppercase tracking-wide">Academic Events</div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">Strategic Preparation in June</h1>
+                    <div class="flex items-center text-gray-500 mb-8 border-b pb-6">
+                        <i class="far fa-calendar mr-2"></i> June 15, 2023
+                    </div>
+                    <img src="images/news21.jpeg" alt="Lecture" class="w-full h-80 object-cover rounded-lg mb-8 shadow-md">
+                    
+                    <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                        <p class="mb-6">In June 2025, the moot court hub shifted its focus toward intensive project preparation and rigorous training sessions. These weeks were defined by a commitment to mastering the nuances of international humanitarian law, as students and faculty worked tirelessly to refine their arguments and research. This dedicated preparation served as the foundation for the success that followed, ensuring that every team member was equipped with the analytical skills and procedural knowledge required for elite-level competition.</p>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Securing the Stage at ICRC 2025</h3>
+                        <p class="mb-6">As a direct result of their hard work, the teams successfully secured their spots to compete at the prestigious ICRC 2025 Moot Court Competition. This year's event is set to take place at the iconic Dar-es-Salaam Whitesands Hotel, providing a professional and high-profile backdrop for the tournament. Advancing to this stage allows our representatives to engage with peers and experts from across the region, further solidifying the institution's reputation as a leader in fostering impactful legal dialogues and producing top-tier advocates.</p>
+                    </div>
+                `
+            },
+            3: {
+                title: "Ruaha Catholic University Faculty Collaboration",
+                date: "May, 2025",
+                image: "images/news3.jpeg",
+                content: `
+                    <div class="text-sm text-sky-600 font-bold mb-2 uppercase tracking-wide">Student Opportunities</div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">Strengthening Interdisciplinary Bonds</h1>
+                    <div class="flex items-center text-gray-500 mb-8 border-b pb-6">
+                        <i class="far fa-calendar mr-2"></i> June 10, 2023
+                    </div>
+                    <img src="images/news3.jpeg" alt="Workshop" class="w-full h-80 object-cover rounded-lg mb-8 shadow-md">
+                    
+                    <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                        <p class="mb-6">In May 2025, the Faculty of Law spearheaded a landmark initiative to bridge the gap between various academic departments. By joining hands with other faculties, legal staff participated in a unified program designed to break down academic silos and foster a culture of mutual support. This collaborative effort emphasized that the law does not exist in a vacuum, but rather thrives when integrated with the insights of other disciplines, creating a more holistic educational environment for both staff and students.</p>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">A New Era of Faculty Cooperation</h3>
+                        <p class="mb-6">The success of this program has laid the groundwork for long-term institutional cooperation at Ruaha Catholic University. By aligning their goals and resources, the diverse faculties have developed a streamlined approach to research, community outreach, and student mentorship. This newfound synergy not only enhances the internal working environment but also strengthens the university's collective ability to produce well-rounded graduates capable of navigating the complexities of a modern, multidisciplinary professional world.</p>
+                    </div>
+                `
+            },
+            4: {
+                title: "Trial Competition at Victories",
+                date: "June 5, 2023",
+                image: "images/news4.jpeg",
+                content: `
+                    <div class="text-sm text-sky-600 font-bold mb-2 uppercase tracking-wide">Practice</div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">Mastery of Courtroom Practice</h1>
+                    <div class="flex items-center text-gray-500 mb-8 border-b pb-6">
+                        <i class="far fa-calendar mr-2"></i> June 5, 2023
+                    </div>
+                    <img src="images/news4.jpeg" alt="Research" class="w-full h-80 object-cover rounded-lg mb-8 shadow-md">
+                    
+                    <div class="prose prose-lg max-w-none text-gray-700 leading-relaxed">
+                        <p class="mb-6">.On October 19 and 20, 2024, the legal community gathered at Victories for a high-stakes Trial Competition that brought procedural law to life. Unlike standard academic exercises, this event focused on the raw mechanics of a courtroom, from cross-examinations to the strategic introduction of evidence. Students were pushed to think on their feet, transforming months of theoretical study into a display of sharp legal acumen and professional poise.</p>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-8 mb-4">Bridging Theory and Practical Experience</h3>
+                        <p class="mb-6">The competition served as a vital bridge between classroom learning and the realities of the legal profession. By simulating a live trial environment, the event offered participants a rare opportunity to engage in legal dialogues with seasoned practitioners and peers in a high-pressure setting. This successful weekend not only honed the students' technical skills but also reinforced the institution's commitment to producing graduates who are "courtroom ready" from day one.</p>
+                    </div>
+                `
+            }
+        };
+
+        function openArticle(id) {
+            const article = articlesData[id];
+            if (!article) return;
+
+            document.getElementById('dynamic-article-content').innerHTML = article.content;
+            document.getElementById('news-list-view').classList.add('hidden');
+            document.getElementById('article-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeArticle() {
+            document.getElementById('article-view').classList.add('hidden');
+            document.getElementById('news-list-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+  </body>
+</html>
